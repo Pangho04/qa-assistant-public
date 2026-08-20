@@ -1,0 +1,21 @@
+{
+  "name": "@qa-assistant/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "clean": "rimraf ../../dist/web",
+    "dev": "vite dev --host 127.0.0.1",
+    "lint": "eslint src vite.config.ts tailwind.config.ts --ext .ts,.tsx --max-warnings=0",
+    "lint:fix": "eslint src vite.config.ts tailwind.config.ts --ext .ts,.tsx --fix",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@qa-assistant/report-map": "workspace:*",
+    "@qa-assistant/shared": "workspace:*",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  }
+}

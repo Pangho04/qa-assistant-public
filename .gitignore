@@ -1,0 +1,15 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+!apps/web/.env
+!apps/**/.env.example
+!packages/**/.env.example
+dist/
+coverage/
+*.log
+.turbo/
+docs/superpowers/
+apps/api/wrangler.toml

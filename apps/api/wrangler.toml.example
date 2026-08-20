@@ -1,0 +1,22 @@
+name = "qa-assistant"
+main = "src/index.ts"
+compatibility_date = "2026-06-03"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "qa-assistant"
+database_id = "replace-with-d1-id"
+
+[[r2_buckets]]
+binding = "REPORTS_BUCKET"
+bucket_name = "qa-assistant-reports"
+
+[vars]
+MODEL_NAME = "@cf/meta/llama-3.1-8b-instruct-fast"
+ALLOWED_ORIGINS = "chrome-extension://replace-with-extension-id,https://your-vercel-app.vercel.app"
+ALLOWED_WEB_ORIGINS = "https://your-vercel-app.vercel.app"
+ALLOWED_EXTENSION_IDS = "replace-with-extension-id"
+REPORT_WEB_BASE_URL = "https://your-vercel-app.vercel.app"

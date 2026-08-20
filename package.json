@@ -1,0 +1,70 @@
+{
+  "name": "qa-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.5.1",
+  "engines": {
+    "node": ">=22.13.0 <23"
+  },
+  "scripts": {
+    "build": "turbo build",
+    "build:api": "turbo build --filter=@qa-assistant/api",
+    "build:extension": "turbo build --filter=@qa-assistant/extension",
+    "build:web": "turbo build --filter=@qa-assistant/web",
+    "clean": "turbo clean",
+    "dev": "turbo dev",
+    "dev:extension": "turbo dev --filter=@qa-assistant/extension",
+    "dev:web": "turbo dev --filter=@qa-assistant/web",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "turbo lint",
+    "lint:fix": "turbo lint:fix",
+    "prepare": "husky",
+    "precommit": "lint-staged",
+    "prepush": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "test": "turbo test",
+    "typecheck": "turbo typecheck",
+    "verify:extension-script": "pnpm build:extension && node --check dist/extension/assets/content-script.js"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260603.1",
+    "@tailwindcss/postcss": "^4.3.0",
+    "@types/chrome": "^0.1.42",
+    "@types/node": "^25.9.1",
+    "@types/react": "^19.2.16",
+    "@types/react-dom": "^19.2.3",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "@vitejs/plugin-react": "^6.0.2",
+    "autoprefixer": "^10.5.0",
+    "eslint": "^8.57.1",
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-config-airbnb-typescript": "^18.0.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.0.7",
+    "postcss": "^8.5.15",
+    "prettier": "^3.8.3",
+    "rimraf": "^6.1.3",
+    "tailwindcss": "^4.3.0",
+    "turbo": "2.9.16",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vitest": "^4.1.8"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix --max-warnings=0",
+      "prettier --write"
+    ],
+    "*.{css,html,json,md,yaml,yml}": [
+      "prettier --write"
+    ]
+  }
+}

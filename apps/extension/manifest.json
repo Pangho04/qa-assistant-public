@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "QA 어시스턴트",
+  "description": "UI QA 컨텍스트를 캡처하고 리포트 초안을 작성합니다.",
+  "version": "0.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnKoUHqf28pbwqXFT5HoU8DynYSb63RF90rwZycjqaZASZJP4fKlnqalrze9gJtgKVZpbNjFRmJnv3Vg+sNgFE2gqM9WU+LuDF4W5PoLfg7h5RTA7sZdh/tGmYrGudHB9UWoHIPwU0uHvzbSmfEn51l4frU12i+JHlZfmPuKwFGrQjUkbgfjZJN+F3RSF8R4U9w/RVHDf/lWDYqfC5JEN4dwOnOH9yszncRgt1Ynt+kv8Sa4LU6X8ajGjqLxZcZQ29x7NGGpEsyJ3APHup4VcH2AdC7HiKgWNfw5P8c4CTweU+lBt8Qyr/ufJqg4rJ0Uj61zZQfBFn9JE3HwH/l9nVQIDAQAB",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "QA 어시스턴트",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "host_permissions": [
+    "https://*.workers.dev/*",
+    "http://127.0.0.1:*/*",
+    "http://localhost:*/*"
+  ]
+}

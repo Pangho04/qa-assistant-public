@@ -1,0 +1,21 @@
+{
+  "name": "@qa-assistant/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "clean": "rimraf .wrangler",
+    "dev": "wrangler dev",
+    "lint": "eslint src test --ext .ts,.tsx --max-warnings=0",
+    "lint:fix": "eslint src test --ext .ts,.tsx --fix",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@qa-assistant/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "wrangler": "^4.52.2"
+  }
+}
